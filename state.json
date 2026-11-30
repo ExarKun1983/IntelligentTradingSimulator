@@ -1,10 +1,10 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1591,
+  "Version": 1592,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
-  "LastEventId": "actions:1277929203:46434504397",
+  "LastEventId": "merge-feedback:v2:1277929203:204:5:326:87cf384ac5594996b2ef003e6fbbdf633c903c79:2026-11-30T14:01:57.0000000\u002B00:00",
   "AdmittedIssue": null,
   "WorkerLease": {
     "Owner": "0af8f8b160dd400a84391834410bceac",
@@ -1712,8 +1712,8 @@
       "SchemaVersion": 1,
       "Number": 204,
       "Generation": 5,
-      "Version": 645,
-      "LastEventId": "actions:1277929203:46434504397",
+      "Version": 646,
+      "LastEventId": "merge-feedback:v2:1277929203:204:5:326:87cf384ac5594996b2ef003e6fbbdf633c903c79:2026-11-30T14:01:57.0000000\u002B00:00",
       "Phase": "HUMAN_REVIEW",
       "Ready": false,
       "ActiveAuthorized": false,
@@ -2962,7 +2962,14 @@
       "ObservedProjectionDigest": "6AD23EA4B7B12BC6F254EB7F202DDDC4D9FA4092112F745901199F19496FA8AB",
       "StatusProjectionDigest": "DB66DC7CE6C922CC6D06553A5B7CAE1E3A729E9F044B1F5B7F0661FB6430C8E3",
       "RequiredStatusSequence": 59,
-      "RequiredStatusIntentId": "required-status:204:5:59"
+      "RequiredStatusIntentId": "required-status:204:5:59",
+      "MergeFeedback": {
+        "Generation": 5,
+        "PullRequest": 326,
+        "Sha": "87cf384ac5594996b2ef003e6fbbdf633c903c79",
+        "MergedAt": "2026-11-30T14:01:57+00:00",
+        "ObservedAt": "2026-11-30T14:02:47.5544484+00:00"
+      }
     }
   },
   "Inbox": {
@@ -4245,6 +4252,14 @@
       "ReceivedAt": "2026-11-30T14:02:03+00:00",
       "CompletedAt": "2026-11-30T14:02:03+00:00",
       "PayloadJson": "{\u0022Id\u0022:\u0022actions:1277929203:46434504397\u0022,\u0022Repository\u0022:\u0022ExarKun1983/IntelligentTradingSimulator\u0022,\u0022IssueNumber\u0022:204,\u0022RepositoryGeneration\u0022:1,\u0022IssueGeneration\u0022:5,\u0022Actor\u0022:{\u0022Login\u0022:\u00226195946\u0022,\u0022Kind\u0022:0,\u0022Id\u0022:6195946,\u0022NodeId\u0022:null,\u0022Type\u0022:null},\u0022OccurredAt\u0022:\u00222026-11-30T14:02:03\u002B00:00\u0022,\u0022Data\u0022:{\u0022type\u0022:\u0022closure\u0022}}"
+    },
+    "merge-feedback:v2:1277929203:204:5:326:87cf384ac5594996b2ef003e6fbbdf633c903c79:2026-11-30T14:01:57.0000000\u002B00:00": {
+      "Id": "merge-feedback:v2:1277929203:204:5:326:87cf384ac5594996b2ef003e6fbbdf633c903c79:2026-11-30T14:01:57.0000000\u002B00:00",
+      "Digest": "EBE5CF8AA53F5739A04486371F358AF4FA3A4C70B510464945D97D94E75D08C1",
+      "Status": "Succeeded",
+      "ReceivedAt": "2026-11-30T14:02:47.5544484+00:00",
+      "CompletedAt": "2026-11-30T14:02:47.5544484+00:00",
+      "PayloadJson": "{\u0022Id\u0022:\u0022merge-feedback:v2:1277929203:204:5:326:87cf384ac5594996b2ef003e6fbbdf633c903c79:2026-11-30T14:01:57.0000000\\u002B00:00\u0022,\u0022Repository\u0022:\u0022ExarKun1983/IntelligentTradingSimulator\u0022,\u0022IssueNumber\u0022:204,\u0022RepositoryGeneration\u0022:1,\u0022IssueGeneration\u0022:5,\u0022Actor\u0022:{\u0022Login\u0022:\u0022github-feedback-api\u0022,\u0022Kind\u0022:1,\u0022Id\u0022:null,\u0022NodeId\u0022:null,\u0022Type\u0022:null},\u0022OccurredAt\u0022:\u00222026-11-30T14:02:47.5544484\u002B00:00\u0022,\u0022Data\u0022:{\u0022type\u0022:\u0022merge-feedback-observed\u0022,\u0022PullRequest\u0022:326,\u0022Sha\u0022:\u002287cf384ac5594996b2ef003e6fbbdf633c903c79\u0022,\u0022MergedAt\u0022:\u00222026-11-30T14:01:57\u002B00:00\u0022,\u0022ObservedAt\u0022:\u00222026-11-30T14:02:47.5544484\u002B00:00\u0022}}"
     }
   },
   "Outbox": {
