@@ -1,19 +1,19 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1758,
+  "Version": 1759,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "copilot-review-pending:1277929203:1:RequestReview:205:1:task:205:1:1:3:1",
   "AdmittedIssue": 205,
   "WorkerLease": {
-    "Owner": "7d6c876afb114b1da2b106fac375784e",
-    "ExpiresAt": "2026-11-30T15:29:29.2590381+00:00"
+    "Owner": "e3598929fd6b486d83b1784d061f3ab3",
+    "ExpiresAt": "2026-11-30T16:00:54.870462+00:00"
   },
   "Continuation": {
     "Id": "continue:1:1605",
     "RepositoryGeneration": 1,
-    "DueAt": "2026-11-30T15:03:29.3644356+00:00",
+    "DueAt": "2026-11-30T15:34:55.173665+00:00",
     "Reason": "Invocation in flight.",
     "Pending": true
   },
