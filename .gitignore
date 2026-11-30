@@ -63,6 +63,9 @@ project.lock.json
 project.fragment.lock.json
 artifacts/
 
+# Offline model training
+scripts/ModelTraining/__pycache__/
+
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt
 
