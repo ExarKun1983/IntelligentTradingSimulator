@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1676,
+  "Version": 1677,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "task-completed:1277929203:1:351f9ab6-5ba5-4187-b1b5-09756a8a57ee",
@@ -2994,7 +2994,7 @@
       "SchemaVersion": 1,
       "Number": 205,
       "Generation": 1,
-      "Version": 69,
+      "Version": 70,
       "LastEventId": "task-completed:1277929203:1:351f9ab6-5ba5-4187-b1b5-09756a8a57ee",
       "Phase": "CI_PENDING",
       "Ready": false,
@@ -3104,7 +3104,15 @@
         "Green": null,
         "TerminalStopReason": null,
         "Blockers": [],
-        "DispatchBoundary": null
+        "DispatchBoundary": {
+          "WorkflowId": 412034682,
+          "WorkflowSha": "14c16c1e30a34a90a15a1a37b3df3a354e7f1f58",
+          "Ref": "refs/tags/agent-managed-ci-multi-v1",
+          "Correlation": "managed-ci-12be093552ea851b88138ca7647abfcd12fd75311a72ee67d6b36946d16a6e62",
+          "PreparedAt": "2026-11-30T14:43:36.3161557+00:00",
+          "RunId": null,
+          "WorkflowPath": ".github/workflows/agent-managed-ci.yml"
+        }
       },
       "Review": {
         "IntentId": "RequestReview:205:1:task:205:1:1:1:1",
