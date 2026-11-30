@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1626,
+  "Version": 1627,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "task-completed:1277929203:1:44b395c4-4914-45a5-9285-52cc4d4d6c25",
@@ -2994,7 +2994,7 @@
       "SchemaVersion": 1,
       "Number": 205,
       "Generation": 1,
-      "Version": 20,
+      "Version": 21,
       "LastEventId": "task-completed:1277929203:1:44b395c4-4914-45a5-9285-52cc4d4d6c25",
       "Phase": "CI_PENDING",
       "Ready": false,
@@ -3083,8 +3083,8 @@
       "ProjectionDigest": "4F7E66F85917C8F306CC6C9AF540B5E37E0BA1254A7B4AF36717E50EB2E24D58",
       "ObservedProjectionDigest": "845CD333380895E1961B0074627A3E89BCD360FA28E3D5A7F90C54ED2B85CE4B",
       "StatusProjectionDigest": null,
-      "RequiredStatusSequence": 2,
-      "RequiredStatusIntentId": "required-status:205:1:2"
+      "RequiredStatusSequence": 3,
+      "RequiredStatusIntentId": "required-status:205:1:3"
     }
   },
   "Inbox": {
@@ -15737,7 +15737,7 @@
       "IssueNumber": 205,
       "Generation": 1,
       "Kind": "PublishRequiredStatus",
-      "Status": "Pending",
+      "Status": "Cancelled",
       "TaskId": "task:205:1:1:1",
       "Round": 1,
       "Sha": "680d1bb94ea157f0093450a7a6ec1e4c359b0160",
@@ -15801,6 +15801,34 @@
       "StatusBody": "\u003C!-- its-agent-state:205:1 --\u003E\nAgent workflow: **CI_PENDING**\n\nGeneration: 1; round: 1.\nPR: #328; head: \u003Ccode\u003E680d1bb94ea157f0093450a7a6ec1e4c359b0160\u003C/code\u003E.\nTask: Completed.\nConsecutive CI failures: 0/3; review failures: 0/5.\nAutomation held: False; terminal outcome: None.\n\nHandoff: not captured.\n\nCanonical Git state is authoritative. Human approval is required; no automatic merge.",
       "TaskPrompt": null,
       "RequiredStatus": null,
+      "RequiredStatusBoundary": null
+    },
+    "required-status:205:1:3": {
+      "Id": "required-status:205:1:3",
+      "Digest": "D9847EFD9D48617FDD946012F88C06F722B2053E0B11FB5CBDF07DCD932B027E",
+      "IssueNumber": 205,
+      "Generation": 1,
+      "Kind": "PublishRequiredStatus",
+      "Status": "Pending",
+      "TaskId": "task:205:1:1:1",
+      "Round": 1,
+      "Sha": "680d1bb94ea157f0093450a7a6ec1e4c359b0160",
+      "ExternalId": null,
+      "Labels": [],
+      "FeedbackEventIds": [],
+      "CreatedAt": "2026-11-30T14:29:32.3789836+00:00",
+      "StartedAt": null,
+      "CompletedAt": null,
+      "StatusBody": null,
+      "TaskPrompt": null,
+      "RequiredStatus": {
+        "Context": "Agent managed CI",
+        "State": "pending",
+        "Description": "Tracked coding or exact-head CI is not yet complete.",
+        "TargetUrl": "https://github.com/ExarKun1983/IntelligentTradingSimulator/actions/runs/46439493344#agent-status-eec0bc75c9f20598f9bbe77c1d45d5f0f0aed802f4d74988c859daac9ee9d021",
+        "CiIntentId": "RunCi:205:1:task:205:1:1:1:1",
+        "CiRunId": "46439493344"
+      },
       "RequiredStatusBoundary": null
     }
   }
