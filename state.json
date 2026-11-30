@@ -1,10 +1,10 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1721,
+  "Version": 1722,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
-  "LastEventId": "task-pr-mapped:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953:328:a35e974c429f93691656bbbc06a45c9c2c8ddfbf:2026-11-30T14:51:00.9310425\u002B00:00",
+  "LastEventId": "task-completed:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953",
   "AdmittedIssue": 205,
   "WorkerLease": {
     "Owner": "c00675aec9a14464991ca9cacdd893cd",
@@ -2994,8 +2994,8 @@
       "SchemaVersion": 1,
       "Number": 205,
       "Generation": 1,
-      "Version": 113,
-      "LastEventId": "task-pr-mapped:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953:328:a35e974c429f93691656bbbc06a45c9c2c8ddfbf:2026-11-30T14:51:00.9310425\u002B00:00",
+      "Version": 114,
+      "LastEventId": "task-completed:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953",
       "Phase": "FIX_PENDING",
       "Ready": false,
       "ActiveAuthorized": true,
@@ -3099,18 +3099,28 @@
           "AutomaticContinuations": 0,
           "ContinuationPending": false,
           "Kind": "ReviewRepair",
-          "Status": "Running",
+          "Status": "AwaitingHeadConfirmation",
           "ParentTaskId": "task:205:1:1:2",
           "Round": 1,
           "LaunchSource": "PullRequestHead",
           "SourceSha": "020f2c750756a01e23a155230a882e212191fe9b",
-          "FinalSha": null,
+          "FinalSha": "a35e974c429f93691656bbbc06a45c9c2c8ddfbf",
           "LaunchConfirmed": true,
           "ExternalId": "e51cae6a-9451-4539-ac70-4a94c9b69953",
           "TerminalEvidence": null,
           "OperatorResolution": null,
           "UncertainLaunchResolution": null,
-          "CandidateShaEvidence": null,
+          "CandidateShaEvidence": {
+            "Version": 1,
+            "Policy": "bounded-candidate-sha-v1",
+            "TaskId": "task:205:1:1:3",
+            "ExternalTaskId": "e51cae6a-9451-4539-ac70-4a94c9b69953",
+            "SessionIds": [
+              "b6fb77cd-84ce-4747-ba1d-2afd2a2f20e0"
+            ],
+            "PullRequest": 328,
+            "ObservedHeadSha": "a35e974c429f93691656bbbc06a45c9c2c8ddfbf"
+          },
           "ReviewBlockers": [
             {
               "Id": "copilot-review-comment:4740666655",
@@ -4613,6 +4623,14 @@
       "ReceivedAt": "2026-11-30T14:51:00.9310425+00:00",
       "CompletedAt": "2026-11-30T14:51:00.9310425+00:00",
       "PayloadJson": "{\u0022Id\u0022:\u0022task-pr-mapped:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953:328:a35e974c429f93691656bbbc06a45c9c2c8ddfbf:2026-11-30T14:51:00.9310425\\u002B00:00\u0022,\u0022Repository\u0022:\u0022ExarKun1983/IntelligentTradingSimulator\u0022,\u0022IssueNumber\u0022:205,\u0022RepositoryGeneration\u0022:1,\u0022IssueGeneration\u0022:1,\u0022Actor\u0022:{\u0022Login\u0022:\u0022github-task-api\u0022,\u0022Kind\u0022:1,\u0022Id\u0022:null,\u0022NodeId\u0022:null,\u0022Type\u0022:null},\u0022OccurredAt\u0022:\u00222026-11-30T14:51:00.9310425\u002B00:00\u0022,\u0022Data\u0022:{\u0022type\u0022:\u0022task-pr-mapped\u0022,\u0022TaskId\u0022:\u0022task:205:1:1:3\u0022,\u0022PullRequest\u0022:328,\u0022ObservedHead\u0022:\u0022a35e974c429f93691656bbbc06a45c9c2c8ddfbf\u0022}}"
+    },
+    "task-completed:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953": {
+      "Id": "task-completed:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953",
+      "Digest": "A1E00AA089F1FC93588621886F32F948B5D209F950FFE8BC997FBE61D7235DE3",
+      "Status": "Succeeded",
+      "ReceivedAt": "2026-11-30T14:54:03.3810105+00:00",
+      "CompletedAt": "2026-11-30T14:54:03.3810105+00:00",
+      "PayloadJson": "{\u0022Id\u0022:\u0022task-completed:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953\u0022,\u0022Repository\u0022:\u0022ExarKun1983/IntelligentTradingSimulator\u0022,\u0022IssueNumber\u0022:205,\u0022RepositoryGeneration\u0022:1,\u0022IssueGeneration\u0022:1,\u0022Actor\u0022:{\u0022Login\u0022:\u0022github-task-api\u0022,\u0022Kind\u0022:1,\u0022Id\u0022:null,\u0022NodeId\u0022:null,\u0022Type\u0022:null},\u0022OccurredAt\u0022:\u00222026-11-30T14:54:03.3810105\u002B00:00\u0022,\u0022Data\u0022:{\u0022type\u0022:\u0022task-completed\u0022,\u0022TaskId\u0022:\u0022task:205:1:1:3\u0022,\u0022PullRequest\u0022:328,\u0022Sha\u0022:\u0022a35e974c429f93691656bbbc06a45c9c2c8ddfbf\u0022,\u0022Evidence\u0022:{\u0022Version\u0022:1,\u0022Policy\u0022:\u0022bounded-candidate-sha-v1\u0022,\u0022TaskId\u0022:\u0022task:205:1:1:3\u0022,\u0022ExternalTaskId\u0022:\u0022e51cae6a-9451-4539-ac70-4a94c9b69953\u0022,\u0022SessionIds\u0022:[\u0022b6fb77cd-84ce-4747-ba1d-2afd2a2f20e0\u0022],\u0022PullRequest\u0022:328,\u0022ObservedHeadSha\u0022:\u0022a35e974c429f93691656bbbc06a45c9c2c8ddfbf\u0022}}}"
     }
   },
   "Outbox": {
