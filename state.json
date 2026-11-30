@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1750,
+  "Version": 1751,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "copilot-review-pending:1277929203:1:RequestReview:205:1:task:205:1:1:3:1",
@@ -2994,7 +2994,7 @@
       "SchemaVersion": 1,
       "Number": 205,
       "Generation": 1,
-      "Version": 140,
+      "Version": 141,
       "LastEventId": "copilot-review-pending:1277929203:1:RequestReview:205:1:task:205:1:1:3:1",
       "Phase": "BLOCKED",
       "Ready": false,
@@ -16884,7 +16884,17 @@
         "CiIntentId": "RunCi:205:1:task:205:1:1:3:1",
         "CiRunId": "46444365962"
       },
-      "RequiredStatusBoundary": null
+      "RequiredStatusBoundary": {
+        "ActorId": 41898282,
+        "ActorLogin": "github-actions[bot]",
+        "ActorNodeId": "MDM6Qm90NDE4OTgyODI=",
+        "ActorType": "Bot",
+        "PreparedAt": "2026-11-30T14:58:59.8958501+00:00",
+        "ExistingStatusIds": [
+          60219204753
+        ],
+        "StatusId": null
+      }
     },
     "labels:205:1:0C6FB4E07CCDF772ED6952443013494B821B7F84127D4AA2CB643AC48E54DF51": {
       "Id": "labels:205:1:0C6FB4E07CCDF772ED6952443013494B821B7F84127D4AA2CB643AC48E54DF51",
