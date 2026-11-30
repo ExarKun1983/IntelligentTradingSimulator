@@ -634,7 +634,14 @@ python scripts/ModelTraining/train.py \
 Export with `IncludeStrategyMetadata=true`. The trainer requires one strategy,
 one identical strategy configuration, one feature schema, one target horizon,
 and one target benchmark. Retain the supplied query and source-data vintage with
-the dataset. At least five distinct analysis dates and non-empty purged training,
+the dataset. Only normal application snapshots with an explicitly null
+`backtestRunId` are supported: their rolling calendar-day window runs inclusively
+from `AnalysisDate - LookbackDays` through `AnalysisDate`. The manifest records
+this window mode and boundary rules. Schema-v1 backtest exports omit the fixed
+historical start, so backtest queries/rows and rows with missing context metadata
+are rejected rather than assuming that `LookbackDays` describes their windows.
+Do not relabel backtest snapshots as normal snapshots to bypass this check.
+At least five distinct analysis dates and non-empty purged training,
 validation, and test partitions are required; error messages identify invalid
 or insufficient inputs.
 
@@ -644,7 +651,9 @@ point-in-time `StockRankingFeatures` numeric/boolean fields. Symbol, dates,
 fundamentals, labels, forward returns, stored scores, strategy configuration,
 and benchmark identity are not model inputs. Optional numeric predictors are
 median-imputed; imputation and standardization are fitted only on training rows
-and embedded in the exported model.
+and embedded in the exported model. Predictors are quantized to float32 before
+fitting to match the exported ONNX input precision. Model versions accept full
+SemVer syntax, including prerelease identifiers and build metadata.
 
 Rows are split by distinct `AnalysisDate` in chronological 60/20/20 partitions,
 so repeated snapshots for the same date remain together. Training labels whose

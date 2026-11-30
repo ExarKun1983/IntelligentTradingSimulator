@@ -48,7 +48,12 @@ FEATURE_FIELDS = (
 )
 DEFAULT_TRAIN_FRACTION = 0.6
 DEFAULT_VALIDATION_FRACTION = 0.2
-SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$")
+SEMVER = re.compile(
+    r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+    r"(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+    r"(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+)
 LOCK_PATH = Path(__file__).with_name("requirements.lock")
 PYTHON_VERSION_PATH = Path(__file__).with_name(".python-version")
 FLOAT32_MAX = float(np.finfo(np.float32).max)
@@ -136,6 +141,11 @@ def _validate_dataset(dataset: Any) -> None:
         raise ValueError(
             "Dataset query must include strategy metadata; export with IncludeStrategyMetadata=true."
         )
+    if dataset["query"].get("backtestRunId") is not None:
+        raise ValueError(
+            "Backtest history policy cannot be established from schema-v1 exports: "
+            "the fixed historical start is not recorded. Export non-backtest snapshots."
+        )
     if not isinstance(dataset.get("rows"), list) or not dataset["rows"]:
         raise ValueError("Dataset rows are empty; export a non-empty version-1 training dataset.")
 
@@ -152,6 +162,12 @@ def prepare_rows(dataset: dict[str, Any]) -> list[dict[str, Any]]:
     for row_number, row in enumerate(dataset["rows"], start=1):
         if not isinstance(row, dict):
             raise ValueError(f"Row {row_number}: expected a JSON object.")
+        if "backtestRunId" not in row or row["backtestRunId"] is not None:
+            raise ValueError(
+                f"Row {row_number}: history policy cannot be established; "
+                "backtestRunId must be explicitly null for non-backtest snapshots. "
+                "Schema-v1 backtest exports do not record the fixed historical start."
+            )
         if (
             type(row.get("featureSchemaVersion")) is not int
             or row.get("featureSchemaVersion") != FEATURE_SCHEMA_VERSION
@@ -339,7 +355,7 @@ def chronological_split(
 
 
 def fit_pipeline(split: dict[str, Any], seed: int = 0) -> Pipeline:
-    features = np.asarray([row["features"] for row in split["training"]], dtype=np.float64)
+    features = np.asarray([row["features"] for row in split["training"]], dtype=np.float32)
     labels = np.asarray([row["target"] for row in split["training"]], dtype=np.int64)
     if np.any(np.all(np.isnan(features), axis=0)):
         empty_features = [
@@ -486,6 +502,12 @@ def train(
             "strategyId": dataset["rows"][0]["strategyId"],
             "strategyConfigurationSha256": _sha256(_canonical_json(strategy_configuration)),
             "lookbackDays": lookback_days,
+            "historyWindow": {
+                "mode": "rolling-calendar-days",
+                "snapshotContext": "non-backtest",
+                "startBoundary": "analysisDate - lookbackDays (inclusive)",
+                "endBoundary": "analysisDate (inclusive)",
+            },
             "week52HighTradingSessions": WEEK52_HIGH_TRADING_SESSIONS,
             "configuredRelativeStrengthBenchmarkSymbol": configured_relative_benchmark,
             "relativeStrengthBenchmarkSymbol": relative_strength_benchmark,
@@ -537,6 +559,7 @@ def train(
             "trainFraction": train_fraction,
             "validationFraction": validation_fraction,
             "preprocessing": [
+                "Quantize predictors to float32 before fitting, matching the ONNX input",
                 "SimpleImputer(strategy=median), fitted on training partition",
                 "StandardScaler, fitted on training partition",
             ],

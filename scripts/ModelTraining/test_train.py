@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import onnx
+from onnx.reference import ReferenceEvaluator
 
 
 MODULE_PATH = Path(__file__).with_name("train.py")
@@ -46,6 +47,7 @@ def make_dataset(days=15, outcome_offset=1):
                     "symbol": symbol,
                     "analysisDate": analysis_date.isoformat(),
                     "strategyId": "strategy-a",
+                    "backtestRunId": None,
                     "strategyConfigurationJson": (
                         '{"Id":"strategy-a","LookbackDays":30,'
                         '"RelativeStrengthBenchmarkSymbol":"SPY"}'
@@ -79,6 +81,75 @@ def make_dataset(days=15, outcome_offset=1):
 
 
 class OfflineTrainingTests(unittest.TestCase):
+    def test_semver_accepts_full_grammar_and_rejects_invalid_identifiers(self):
+        valid = (
+            "0.0.0", "1.0.0", "1.0.0-alpha.0", "1.0.0-0",
+            "1.0.0-01a", "1.0.0--", "1.0.0+build.1",
+            "1.0.0-alpha.1+build.01",
+        )
+        invalid = (
+            "01.0.0", "1.01.0", "1.0.01", "1.0", "v1.0.0",
+            "1.0.0-01", "1.0.0-alpha.01", "1.0.0-..", "1.0.0-alpha.",
+            "1.0.0+", "1.0.0+build..1", "1.0.0+build_1",
+            "1.0.0\n", "١.0.0",
+        )
+        for version in valid:
+            with self.subTest(version=version):
+                self.assertIsNotNone(training.SEMVER.fullmatch(version))
+        for version in invalid:
+            with self.subTest(version=version):
+                self.assertIsNone(training.SEMVER.fullmatch(version))
+
+    def test_backtest_and_unknown_history_contexts_are_rejected_for_every_row(self):
+        for context in (1, 2, 0, False, "unknown"):
+            dataset = make_dataset()
+            dataset["rows"][-1]["backtestRunId"] = context
+            with self.subTest(context=context):
+                with self.assertRaisesRegex(ValueError, "history policy cannot be established"):
+                    training.prepare_rows(dataset)
+
+        dataset = make_dataset()
+        del dataset["rows"][0]["backtestRunId"]
+        with self.assertRaisesRegex(ValueError, "explicitly null"):
+            training.prepare_rows(dataset)
+
+        dataset = make_dataset()
+        dataset["query"]["backtestRunId"] = 1
+        with self.assertRaisesRegex(ValueError, "fixed historical start"):
+            training.prepare_rows(dataset)
+
+    def test_large_closely_spaced_features_match_exported_predictions(self):
+        dataset = make_dataset()
+        for row in dataset["rows"]:
+            for field, _, _ in training.FEATURE_FIELDS:
+                row["features"][field] = False if field == "isAboveSma5" else 1.0
+            row["features"]["averageVolume"] = (
+                100_000_001.0 if row["returnPercent"] <= 0 else 100_000_002.0
+            )
+        split = training.chronological_split(training.prepare_rows(dataset))
+        pipeline = training.fit_pipeline(split)
+        self.assertEqual(100_000_000.0, pipeline.named_steps["scaler"].mean_[1])
+        self.assertEqual(0.0, pipeline.named_steps["scaler"].var_[1])
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            training.train(
+                dataset, json.dumps(dataset).encode(), output,
+                model_id="float32-parity", model_version="1.0.0+build.1",
+                source_data_vintage="fixture-v1", seed=0,
+                train_fraction=0.6, validation_fraction=0.2,
+            )
+            evaluator = ReferenceEvaluator(onnx.load(output / "model.onnx"))
+            for partition in ("training", "validation", "test"):
+                features = np.asarray(
+                    [row["features"] for row in split[partition]], dtype=np.float32
+                )
+                labels, probabilities = evaluator.run(None, {"features": features})
+                np.testing.assert_array_equal(pipeline.predict(features), labels)
+                np.testing.assert_allclose(
+                    pipeline.predict_proba(features), probabilities, rtol=1e-6, atol=1e-6
+                )
+
     def test_chronological_split_purges_cross_boundary_outcomes_and_keeps_date_cohorts(self):
         dataset = make_dataset(outcome_offset=2)
         rows = training.prepare_rows(dataset)
@@ -163,6 +234,15 @@ class OfflineTrainingTests(unittest.TestCase):
             )
             self.assertEqual(first_manifest["modelSha256"], training._sha256(first_model))
             self.assertEqual(30, first_manifest["featureGenerationPolicy"]["lookbackDays"])
+            self.assertEqual(
+                {
+                    "mode": "rolling-calendar-days",
+                    "snapshotContext": "non-backtest",
+                    "startBoundary": "analysisDate - lookbackDays (inclusive)",
+                    "endBoundary": "analysisDate (inclusive)",
+                },
+                first_manifest["featureGenerationPolicy"]["historyWindow"],
+            )
             self.assertEqual(
                 252,
                 first_manifest["featureGenerationPolicy"]["week52HighTradingSessions"],
