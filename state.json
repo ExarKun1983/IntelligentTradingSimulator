@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1688,
+  "Version": 1689,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "ci-observed:1277929203:1:RunCi:205:1:task:205:1:1:2:1",
@@ -2994,7 +2994,7 @@
       "SchemaVersion": 1,
       "Number": 205,
       "Generation": 1,
-      "Version": 81,
+      "Version": 82,
       "LastEventId": "ci-observed:1277929203:1:RunCi:205:1:task:205:1:1:2:1",
       "Phase": "REVIEW_PENDING",
       "Ready": false,
@@ -3121,7 +3121,7 @@
         "Round": 1,
         "Sha": "020f2c750756a01e23a155230a882e212191fe9b",
         "Classification": null,
-        "LifecycleState": "NotRequested",
+        "LifecycleState": "Requesting",
         "CopilotRequestNodeId": null,
         "ReviewRequestedAt": null,
         "ReviewDeadlineAt": null,
@@ -3144,7 +3144,22 @@
           }
         ],
         "Responses": [],
-        "RequestBoundary": null,
+        "RequestBoundary": {
+          "ReviewerId": 175728472,
+          "ReviewerNodeId": "BOT_kgDOCnlnWA",
+          "PreparedAt": "2026-11-30T14:45:20.043507+00:00",
+          "ExistingReviewIds": [
+            6114139552,
+            6114211632,
+            6114211650,
+            6114211660
+          ],
+          "Confirmed": false,
+          "RequestNodeId": null,
+          "AcceptedAt": null,
+          "DeadlineAt": null,
+          "AlreadyPending": false
+        },
         "SourceEvidence": null,
         "OperatorResolution": null
       },
