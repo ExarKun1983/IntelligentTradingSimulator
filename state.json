@@ -1,18 +1,21 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1590,
+  "Version": 1591,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "actions:1277929203:46434504397",
   "AdmittedIssue": null,
-  "WorkerLease": null,
+  "WorkerLease": {
+    "Owner": "0af8f8b160dd400a84391834410bceac",
+    "ExpiresAt": "2026-11-30T14:33:40.7674779+00:00"
+  },
   "Continuation": {
-    "Id": "continue:1:1529",
+    "Id": "continue:1:1591",
     "RepositoryGeneration": 1,
-    "DueAt": "2026-11-27T15:14:52.819448+00:00",
-    "Reason": "Invocation settled or human-held.",
-    "Pending": false
+    "DueAt": "2026-11-30T14:07:41.4177495+00:00",
+    "Reason": "Invocation in flight.",
+    "Pending": true
   },
   "Issues": {
     "227": {
