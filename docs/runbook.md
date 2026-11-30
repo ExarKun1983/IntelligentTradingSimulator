@@ -613,7 +613,67 @@ same query requires retaining the source database/data vintage: newly captured
 snapshots or labels can add rows. Keep the export as the dataset artifact, and
 group repeated snapshots together when splitting training/evaluation data.
 Use chronological splits that account for label horizons to avoid leakage across
-evaluation boundaries. There is no CLI switch for this offline service.
+evaluation boundaries.
+
+### Offline model training and packaging
+
+The database-free trainer in `scripts/ModelTraining` consumes the exported
+version-1 JSON. Use Python 3.12.3 and install its complete pinned dependency
+lock from the repository root:
+
+```bash
+python -m pip install -r scripts/ModelTraining/requirements.lock
+python scripts/ModelTraining/train.py \
+  --dataset=/path/to/training-dataset.json \
+  --output-dir=/path/to/model-bundle \
+  --model-id=stock-return \
+  --model-version=1.0.0 \
+  --source-data-vintage=local-snapshot-2025-12-31
+```
+
+Export with `IncludeStrategyMetadata=true`. The trainer requires one strategy,
+one identical strategy configuration, one feature schema, one target horizon,
+and one target benchmark. Retain the supplied query and source-data vintage with
+the dataset. Only normal application snapshots with an explicitly null
+`backtestRunId` are supported: their rolling calendar-day window runs inclusively
+from `AnalysisDate - LookbackDays` through `AnalysisDate`. The manifest records
+this window mode and boundary rules. Schema-v1 backtest exports omit the fixed
+historical start, so backtest queries/rows and rows with missing context metadata
+are rejected rather than assuming that `LookbackDays` describes their windows.
+Do not relabel backtest snapshots as normal snapshots to bypass this check.
+At least five distinct analysis dates and non-empty purged training,
+validation, and test partitions are required; error messages identify invalid
+or insufficient inputs.
+
+The initial model predicts whether stock `ReturnPercent` is positive (not
+whether it outperforms its benchmark). Predictors are an explicit allowlist of
+point-in-time `StockRankingFeatures` numeric/boolean fields. Symbol, dates,
+fundamentals, labels, forward returns, stored scores, strategy configuration,
+and benchmark identity are not model inputs. Optional numeric predictors are
+median-imputed; imputation and standardization are fitted only on training rows
+and embedded in the exported model. Predictors are quantized to float32 before
+fitting to match the exported ONNX input precision. Model versions accept full
+SemVer syntax, including prerelease identifiers and build metadata.
+
+Rows are split by distinct `AnalysisDate` in chronological 60/20/20 partitions,
+so repeated snapshots for the same date remain together. Training labels whose
+`OutcomeDate` crosses the first validation date and validation labels that cross
+the first test date are purged. The test partition is kept untouched. The
+manifest records cutoffs, split ranges and counts, dataset query and fingerprint,
+source-data vintage, model and feature versions, ordered inputs and missing-value
+policies, ONNX/runtime versions, preprocessing, effective training settings, and
+the dependency-lock digest.
+
+The output directory contains `model.onnx`, `manifest.json`, and the copied
+`requirements.lock`. The trainer runs locally without database, market-data, or
+network access; it does not change application scoring configuration, evaluate
+investment performance, or deploy/promote the model. Repeated runs with the
+same dataset bytes and settings produce identical model and manifest files.
+Run its deterministic unit tests with:
+
+```bash
+python -m unittest discover -s scripts/ModelTraining -p 'test_*.py'
+```
 
 ## Fundamental data foundation
 
