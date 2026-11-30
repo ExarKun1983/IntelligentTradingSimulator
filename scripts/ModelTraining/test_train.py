@@ -150,6 +150,45 @@ class OfflineTrainingTests(unittest.TestCase):
                     pipeline.predict_proba(features), probabilities, rtol=1e-6, atol=1e-6
                 )
 
+    def test_varying_features_and_missing_values_match_exported_predictions(self):
+        dataset = make_dataset()
+        for row in dataset["rows"]:
+            if row["symbol"] == "BBB" and row["analysisDate"] in (
+                "2025-01-02", "2025-01-10", "2025-01-13"
+            ):
+                row["features"]["relativeStrengthPercent"] = None
+            if row["symbol"] == "AAA" and row["analysisDate"] in (
+                "2025-01-10", "2025-01-13"
+            ):
+                row["features"]["rsi"] = None
+
+        split = training.chronological_split(training.prepare_rows(dataset))
+        pipeline = training.fit_pipeline(split)
+        self.assertTrue(np.all(pipeline.named_steps["scaler"].var_ > 0))
+        self.assertNotEqual(0.0, pipeline.named_steps["classifier"].coef_[0, 9])
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            training.train(
+                dataset, json.dumps(dataset).encode(), output,
+                model_id="preprocessing-parity", model_version="1.0.0",
+                source_data_vintage="fixture-v1", seed=0,
+                train_fraction=0.6, validation_fraction=0.2,
+            )
+            evaluator = ReferenceEvaluator(onnx.load(output / "model.onnx"))
+            for partition in ("training", "validation", "test"):
+                with self.subTest(partition=partition):
+                    features = np.asarray(
+                        [row["features"] for row in split[partition]], dtype=np.float32
+                    )
+                    self.assertTrue(np.isnan(features[:, 5]).any())
+                    self.assertTrue(np.isnan(features[:, 9]).any())
+                    labels, probabilities = evaluator.run(None, {"features": features})
+                    np.testing.assert_array_equal(pipeline.predict(features), labels)
+                    np.testing.assert_allclose(
+                        pipeline.predict_proba(features), probabilities, rtol=1e-6, atol=1e-6
+                    )
+
     def test_chronological_split_purges_cross_boundary_outcomes_and_keeps_date_cohorts(self):
         dataset = make_dataset(outcome_offset=2)
         rows = training.prepare_rows(dataset)
