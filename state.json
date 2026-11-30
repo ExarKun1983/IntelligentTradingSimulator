@@ -1,20 +1,17 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1617,
+  "Version": 1618,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "task-pr-mapped:1277929203:1:44b395c4-4914-45a5-9285-52cc4d4d6c25:328:f568d2883b0b1698fcedb62d9c658953c34f9a68:2026-11-30T14:08:14.5438853\u002B00:00",
   "AdmittedIssue": 205,
-  "WorkerLease": {
-    "Owner": "c80c170214934c56b3403dc04e0593f7",
-    "ExpiresAt": "2026-11-30T14:38:40.7181778+00:00"
-  },
+  "WorkerLease": null,
   "Continuation": {
     "Id": "continue:1:1605",
     "RepositoryGeneration": 1,
-    "DueAt": "2026-11-30T14:12:41.7432708+00:00",
-    "Reason": "Invocation in flight.",
+    "DueAt": "2026-11-30T14:15:01.9248927+00:00",
+    "Reason": "Automatic work remains.",
     "Pending": true
   },
   "Issues": {
@@ -3019,7 +3016,7 @@
         "task:205:1:1:1": {
           "Id": "task:205:1:1:1",
           "AutomaticContinuations": 0,
-          "ContinuationPending": false,
+          "ContinuationPending": true,
           "Kind": "Coding",
           "Status": "Running",
           "ParentTaskId": null,
