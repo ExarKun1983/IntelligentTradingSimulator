@@ -1,20 +1,17 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1745,
+  "Version": 1746,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "copilot-review-pending:1277929203:1:RequestReview:205:1:task:205:1:1:3:1",
   "AdmittedIssue": 205,
-  "WorkerLease": {
-    "Owner": "c00675aec9a14464991ca9cacdd893cd",
-    "ExpiresAt": "2026-11-30T14:59:24.1912731+00:00"
-  },
+  "WorkerLease": null,
   "Continuation": {
     "Id": "continue:1:1605",
     "RepositoryGeneration": 1,
-    "DueAt": "2026-11-30T14:33:24.4408764+00:00",
-    "Reason": "Invocation in flight.",
+    "DueAt": "2026-11-30T15:03:25.0705796+00:00",
+    "Reason": "Automatic work remains.",
     "Pending": true
   },
   "Issues": {
@@ -3097,7 +3094,7 @@
         "task:205:1:1:3": {
           "Id": "task:205:1:1:3",
           "AutomaticContinuations": 0,
-          "ContinuationPending": false,
+          "ContinuationPending": true,
           "Kind": "ReviewRepair",
           "Status": "Completed",
           "ParentTaskId": "task:205:1:1:2",
