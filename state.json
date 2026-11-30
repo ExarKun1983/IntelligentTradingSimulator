@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1718,
+  "Version": 1719,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "task-pr-mapped:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953:328:a35e974c429f93691656bbbc06a45c9c2c8ddfbf:2026-11-30T14:51:00.9310425\u002B00:00",
@@ -2994,7 +2994,7 @@
       "SchemaVersion": 1,
       "Number": 205,
       "Generation": 1,
-      "Version": 110,
+      "Version": 111,
       "LastEventId": "task-pr-mapped:1277929203:1:e51cae6a-9451-4539-ac70-4a94c9b69953:328:a35e974c429f93691656bbbc06a45c9c2c8ddfbf:2026-11-30T14:51:00.9310425\u002B00:00",
       "Phase": "FIX_PENDING",
       "Ready": false,
@@ -16613,7 +16613,15 @@
         "CiIntentId": "RunCi:205:1:task:205:1:1:2:1",
         "CiRunId": "46442190806"
       },
-      "RequiredStatusBoundary": null
+      "RequiredStatusBoundary": {
+        "ActorId": 41898282,
+        "ActorLogin": "github-actions[bot]",
+        "ActorNodeId": "MDM6Qm90NDE4OTgyODI=",
+        "ActorType": "Bot",
+        "PreparedAt": "2026-11-30T14:54:26.5814287+00:00",
+        "ExistingStatusIds": [],
+        "StatusId": null
+      }
     },
     "status:205:1:EAC2F4E10FBD61C9A3677F6EE6DD10FDEDC244B974F45709A5A990695FA353BE": {
       "Id": "status:205:1:EAC2F4E10FBD61C9A3677F6EE6DD10FDEDC244B974F45709A5A990695FA353BE",
