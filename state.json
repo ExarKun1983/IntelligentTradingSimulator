@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Generation": 1,
-  "Version": 1711,
+  "Version": 1712,
   "Repository": "ExarKun1983/IntelligentTradingSimulator",
   "IsolatedTestManifestDigest": null,
   "LastEventId": "review-observed:1277929203:1:RequestReview:205:1:task:205:1:1:2:1",
@@ -2994,7 +2994,7 @@
       "SchemaVersion": 1,
       "Number": 205,
       "Generation": 1,
-      "Version": 103,
+      "Version": 104,
       "LastEventId": "review-observed:1277929203:1:RequestReview:205:1:task:205:1:1:2:1",
       "Phase": "FIX_PENDING",
       "Ready": false,
@@ -16534,7 +16534,7 @@
           60218417889,
           60217945594
         ],
-        "StatusId": null
+        "StatusId": 60218937323
       }
     },
     "status:205:1:1F3E531E55CBD086EE11E246C721AD6878927984543F1A3183E594EDA456C2B4": {
